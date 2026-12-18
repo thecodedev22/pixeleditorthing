@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="typewriter">
+            <h1>PIXEL STUDIO</h1>
+        </div>
+        <p>FUTURE SYSTEMS DIVISION // 1999</p>
+        <p>Welcome to the best program known to humankind. This is a truly revolutionary and excellent tool which can be used to make amazing pixel art.</p>
+    </header>
+
+    <main>
+        <section id="tile-library">
+            <h2>Tile Library</h2>
+
+            <div class="import-controls">
+                <button id="import-button">Import Tileset</button>
+                <label>Tile W <input type="number" id="tile-w" value="16" min="1" max="64"></label>
+                <label>Tile H <input type="number" id="tile-h" value="16" min="1" max="64"></label>
+            </div>
+
+            <button id="save-tile-button">Save Canvas as Tile</button>
+            <button id="clear-library-button">Clear Library</button>
+
+            <div id="tiles"></div>
+        </section>
+
+        <section id="workspace">
+            <h2>Canvas</h2>
+
+            <div id="toolbar">
+                <label>Color <input type="color" id="color-picker" value="#b9fe0a"></label>
+                <div id="palette"></div>
+                <button id="clear-button">Clear</button>
+                <button id="erase-button">Eraser</button>
+                <span id="mode-label">Mode: Paint</span>
+            </div>
+
+            <div id="canvas"></div>
+            <p class="hint">Left-click/drag = paint · Right-click = erase · Click a library tile to load it</p>
+        </section>
+    </main>
+
+    <input type="file" id="file-input" accept="image/*" hidden>
+
+    <script src="script.js"></script>
+</body>
+</html>

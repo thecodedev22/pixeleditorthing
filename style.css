@@ -1,0 +1,298 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background: #000;
+    color: #b7e65b;
+
+    font-family: "Courier Prime", monospace;
+    font-size: 13px;
+}
+
+/* HEADER */
+
+header {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 25px;
+
+    text-align: center;
+    background: #000;
+    border-bottom: 2px solid #52652b;
+}
+
+header h1 {
+    font-family: "Audiowide", sans-serif;
+    font-size: 38px;
+    font-style: italic;
+    letter-spacing: 5px;
+
+    color: #b9fe0a;
+
+    text-shadow:
+        0 0 5px #aaff00,
+        0 0 15px #4dff00;
+
+    margin: 5px;
+}
+
+header p {
+    color: #d4f56b;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* MAIN INTERFACE */
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 15px;
+}
+
+/* SCI-FI PANELS */
+
+section {
+    background: #080a06;
+
+    border: 3px ridge #858585;
+    outline: 1px solid #444;
+
+    padding: 15px;
+
+    box-shadow:
+        inset 0 0 20px #17200a,
+        0 0 8px #777;
+}
+
+/* PANEL HEADINGS */
+
+h2 {
+    background: linear-gradient(
+        to right,
+        #18250a,
+        #455b18,
+        #18250a
+    );
+
+    color: #d8ff58;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+
+    padding: 12px;
+
+    border: 2px ridge #858585;
+
+    text-shadow: 0 0 5px #aaff00;
+}
+
+/* PIXEL CANVAS */
+
+#canvas {
+    display: grid;
+
+    grid-template-columns: repeat(16, 32px);
+    grid-template-rows: repeat(16, 32px);
+
+    width: fit-content;
+    margin: 20px auto;
+
+    background: #000;
+
+    border: 3px ridge #929292;
+
+    box-shadow:
+        0 0 12px #9cff00,
+        inset 0 0 15px #34420a;
+}
+
+.pixel {
+    width: 32px;
+    height: 32px;
+
+    background: #080d05;
+
+    border: 1px solid #394526;
+}
+
+.pixel:hover {
+    outline: 1px solid #d5ff00;
+    z-index: 2;
+}
+button {
+    font-family: "Courier Prime", monospace;
+    font-size: 11px;
+    font-weight: bold;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: #d5ff5b;
+
+    background: linear-gradient(
+        to bottom,
+        #555b50,
+        #242820 45%,
+        #10140c
+    );
+
+    border: 2px outset #999;
+
+    padding: 9px 12px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    color: #ffffff;
+
+    background: linear-gradient(
+        to bottom,
+        #788b35,
+        #35451b
+    );
+
+    text-shadow: 0 0 7px #caff00;
+}
+
+button:active {
+    border-style: inset;
+}
+
+/* TILE DATABASE */
+
+#tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+
+    margin-top: 15px;
+}
+
+#tiles > div {
+    border: 1px solid #596b35;
+    background: #050805;
+}
+
+/* LINKS */
+
+a {
+    color: #aaff44;
+}
+
+a:hover {
+    color: #ff3030;
+}
+
+/* TECHNICAL TEXT */
+
+.small,
+p {
+    line-height: 1.6;
+}
+
+::selection {
+    background: #aaff00;
+    color: #000;
+}
+
+/* SCROLLBARS */
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080a06;
+    border: 1px solid #505b38;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #596b35;
+    border: 2px outset #999;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+
+/* TYPEWRITER TITLE ANIMATION */
+
+.typewriter {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.typewriter h1 {
+    color: #c5ff30;
+    font-family: monospace;
+    font-size: 38px;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    width: 0;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    letter-spacing: .15em;
+
+    border-right: .15em solid #aaff00;
+
+    text-shadow:
+        0 0 5px #aaff00,
+        0 0 15px #4dff00;
+
+    animation:
+        typing 3.5s steps(30, end) forwards,
+        blink-caret .5s step-end infinite;
+}
+
+/* TYPING EFFECT */
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* BLINKING CURSOR */
+
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: #aaff00;
+    }
+}
